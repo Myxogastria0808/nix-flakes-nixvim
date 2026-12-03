@@ -130,6 +130,7 @@ Some tools are not available in nixpkgs and are built from source within this fl
 | tree-sitter-mdx     | `pkgs.tree-sitter.buildGrammar`          | `treesitter.nix` | MDX grammar from [srazzak/tree-sitter-mdx](https://github.com/srazzak/tree-sitter-mdx)                    |
 | mdx-language-server | `pkgs.buildNpmPackage` (npm tarball)     | `lsp.nix`        | Requires a vendored `package-lock.json` and `init_options.typescript.tsdk` pointing to the TypeScript SDK |
 | mermaid-formatter   | `pkgs.stdenv.mkDerivation` (npm tarball) | `format.nix`     | No runtime deps; dist pre-compiled; binary `mermaidfmt` wrapped via `makeWrapper` around Node.js          |
+| hadolint            | `pkgs.haskellPackages.override` (overridden nixpkgs package) | `format.nix` | Temporary workaround: nixpkgs' `pkgs.hadolint` fails on GHC 9.12 (bundled Cabal / Cabal-syntax 3.14). `spdx` → Cabal-syntax 3.16, `hadolint` → Cabal 3.16, `language-docker` / `hadolint` jailbroken (`time < 1.14` bound). Not in the binary cache, so it builds locally. Remove it and go back to `pkgs.hadolint` once that builds upstream again |
 
 ## File Editing Rules
 
