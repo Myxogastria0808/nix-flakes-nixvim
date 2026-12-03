@@ -37,6 +37,25 @@ let
       mainProgram = "mermaidfmt";
     };
   };
+
+  # hadolint
+  # reference: https://github.com/hadolint/hadolint
+  #
+  # nixpkgs' hadolint fails to build on GHC 9.12 (bundled Cabal / Cabal-syntax 3.14):
+  #   - spdx accepts only Cabal-syntax 3.10 / 3.12 / 3.16 -> use Cabal-syntax 3.16
+  #   - hadolint links Cabal, which must agree with spdx's Cabal-syntax -> use Cabal 3.16
+  #   - language-docker / hadolint pin time < 1.14 (GHC 9.12 ships 1.14) -> jailbreak
+  # Drop this override once pkgs.hadolint builds again upstream.
+  hl = pkgs.haskell.lib.compose;
+  hadolint = hl.justStaticExecutables (
+    pkgs.haskellPackages.override {
+      overrides = self: super: {
+        spdx = super.spdx.override { Cabal-syntax = self.Cabal-syntax_3_16_1_0; };
+        language-docker = hl.doJailbreak super.language-docker;
+        hadolint = hl.doJailbreak (super.hadolint.override { Cabal = self.Cabal_3_16_1_0; });
+      };
+    }
+  ).hadolint;
 in
 {
   extraPackages = [
@@ -69,7 +88,7 @@ in
     # required by Elm formatter
     pkgs.elmPackages.elm-format
     # required by Dockerfile linter
-    pkgs.hadolint
+    hadolint
     # required by Makefile formatter
     pkgs.mbake
     # required by Makefile linter
