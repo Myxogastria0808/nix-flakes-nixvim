@@ -598,7 +598,5 @@ If you want to use GitHub Copilot, run `:Copilot auth` inside Neovim after the f
 
 > [!WARNING]
 > The accuracy of the contents of generated deepwiki has not been verified by me.
->
-> I recommend that you look at this [README](https://github.com/Myxogastria0808/nix-flakes-nixvim/blob/main/README.md).
 
 https://deepwiki.com/Myxogastria0808/nix-flakes-nixvim/
