@@ -1,5 +1,7 @@
 # nix-flakes-nixvim
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Myxogastria0808/nix-flakes-nixvim)
+
 A standalone Neovim distribution built entirely with [Nix Flakes](https://wiki.nixos.org/wiki/Flakes) and [NixVim](https://nix-community.github.io/nixvim/). All plugins, LSP servers, formatters, and keymaps are declared in Nix — no manual plugin manager or imperative configuration required.
 
 ![preview image](https://raw.githubusercontent.com/Myxogastria0808/nix-flakes-nixvim/refs/heads/main/assets/preview.png)
@@ -592,3 +594,11 @@ If you want to use GitHub Copilot, run `:Copilot auth` inside Neovim after the f
 - [NixVim Standalone Installation Guide](https://nix-community.github.io/nixvim/user-guide/install.html#standalone-usage)
 - [Nix Flakes - NixOS Wiki](https://wiki.nixos.org/wiki/Flakes)
 
+## DeepWiki
+
+> [!WARNING]
+> The accuracy of the contents of generated deepwiki has not been verified by me.
+>
+> I recommend that you look at this [README](https://github.com/Myxogastria0808/nix-flakes-nixvim/blob/main/README.md).
+
+https://deepwiki.com/Myxogastria0808/nix-flakes-nixvim/
